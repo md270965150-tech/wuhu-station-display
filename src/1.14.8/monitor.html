@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>场站插件控制台</title>
+  <link rel="stylesheet" href="monitor.css">
+</head>
+<body>
+  <main class="panel">
+    <header class="header">
+      <div>
+        <p class="eyebrow">芜湖站 B30</p>
+        <h1>场站插件控制台</h1>
+        <p id="extension-version" class="extension-version">正在读取插件版本…</p>
+      </div>
+      <button id="refresh" class="icon-button" type="button" title="刷新">↻</button>
+    </header>
+
+    <a href="records.html" target="_blank" rel="noopener" class="records-admin-link">车辆记录 · 本地 Excel <span id="records-health-badge">打开管理页</span></a>
+
+    <a href="diagnostics.html" target="_blank" rel="noopener" class="records-admin-link">1.14.8 · 天气更新记录 / 播报异常留证 / 自检与导出</a>
+
+    <nav class="tabs" aria-label="控制台功能">
+      <button class="tab-button active" type="button" data-tab="screen-panel">公众大屏</button>
+      <button class="tab-button" type="button" data-tab="voice-panel">语音播报</button>
+      <button class="tab-button" type="button" data-tab="fullscreen-panel">全屏记录</button>
+    </nav>
+
+    <section id="screen-panel" class="tab-panel active">
+      <section class="screen-intro">
+        <div>
+          <strong>自定义公众大屏</strong>
+          <small>保存后实时更新车辆列表、分页速度与现场提示语</small>
+        </div>
+        <span id="screen-state-badge" class="screen-state-badge">读取中</span>
+      </section>
+
+      <form id="screen-settings-form" class="screen-settings">
+        <section class="settings-switch-row">
+          <div>
+            <strong>启用自定义公众大屏</strong>
+            <small id="screen-enabled-copy">关闭后恢复厂家页面，并停止当前与待播语音</small>
+          </div>
+          <label class="switch" aria-label="启用自定义公众大屏">
+            <input id="screen-enabled" type="checkbox">
+            <span></span>
+          </label>
+        </section>
+
+        <section class="settings-card">
+          <h2>分页与字号</h2>
+          <div class="screen-grid timing-grid">
+            <label>入场分页停留（秒）
+              <input id="screen-entry-seconds" type="number" min="2" max="30" step="0.5" inputmode="decimal" required>
+              <small>2–30 秒，默认 5 秒</small>
+            </label>
+            <label>离场分页停留（秒）
+              <input id="screen-departure-seconds" type="number" min="0.5" max="10" step="0.5" inputmode="decimal" required>
+              <small>0.5–10 秒，默认 1.5 秒</small>
+            </label>
+          </div>
+
+          <fieldset class="font-mode-group">
+            <legend>大屏字号模式</legend>
+            <div class="segmented-options">
+              <label><input type="radio" name="screen-font-mode" value="standard"><span>标准</span></label>
+              <label><input type="radio" name="screen-font-mode" value="compact"><span>紧凑</span></label>
+              <label><input type="radio" name="screen-font-mode" value="large"><span>大字</span></label>
+            </div>
+          </fieldset>
+        </section>
+
+        <section class="settings-card text-settings">
+          <h2>标题文案</h2>
+          <label>主标题
+            <input id="screen-main-title" type="text" maxlength="40" required>
+          </label>
+          <div class="screen-grid">
+            <label>A区标题
+              <input id="screen-a-title" type="text" maxlength="20" required>
+            </label>
+            <label>B区标题
+              <input id="screen-b-title" type="text" maxlength="20" required>
+            </label>
+          </div>
+        </section>
+
+        <section class="settings-card text-settings">
+          <h2>现场提醒</h2>
+          <label>主提醒
+            <input id="screen-main-announcement" type="text" maxlength="50" required>
+          </label>
+          <label>辅助提醒
+            <input id="screen-auxiliary-announcement" type="text" maxlength="50" required>
+          </label>
+          <p class="field-note">保存时同步为“主提醒｜辅助提醒”，兼容原有公告栏。</p>
+        </section>
+
+        <div class="actions screen-actions">
+          <button id="save-screen" class="primary" type="submit">保存公众大屏设置</button>
+        </div>
+        <button id="disable-screen" class="restore-button" type="button">一键关闭自定义大屏，恢复厂家页面</button>
+        <p class="note screen-note">关闭后恢复厂家原页面，同时停止当前与待播语音。天气新闻配置、语音缓存和已保存设置不会删除；重新启用大屏时，按原语音开关设置恢复。</p>
+      </form>
+    </section>
+
+    <section id="voice-panel" class="tab-panel">
+      <section class="status" aria-live="polite">
+        <span id="voice-status-dot" class="status-dot"></span>
+        <div>
+          <strong id="voice-status">正在读取车辆检测状态…</strong>
+          <small id="voice-last-scan">仅SSE车辆数据 · 页面车辆识别已关闭</small>
+        </div>
+      </section>
+
+      <section class="voice-switch-row">
+        <div><strong>皖B车辆到达语音播报</strong><small>A、B区次数分别设置；默认A区5次、B区关闭；总开关关闭后立即停止全部播报</small></div>
+        <label class="switch" aria-label="开启车辆到达语音播报">
+          <input id="voice-enabled" type="checkbox">
+          <span></span>
+        </label>
+      </section>
+
+      <section class="voice-library-row" aria-live="polite">
+        <div>
+          <strong>微软晓晓自然语音库</strong>
+          <small id="voice-library-detail">正在核对车牌语音文件…</small>
+        </div>
+        <span id="voice-library-status" class="library-badge">读取中</span>
+      </section>
+
+      <section class="dynamic-cache-card" aria-live="polite">
+        <div class="dynamic-cache-heading">
+          <div>
+            <strong>A/B区微软自然语音缓存</strong>
+            <small id="dynamic-cache-summary">正在读取本地持久缓存…</small>
+          </div>
+          <span id="dynamic-cache-count" class="library-badge">-- 条</span>
+        </div>
+        <div class="dynamic-cache-stats">
+          <article><small>最近联网生成</small><strong id="dynamic-cache-generated">暂无</strong></article>
+          <article><small>最近缓存命中</small><strong id="dynamic-cache-hit">暂无</strong></article>
+          <article><small>最近机械兜底</small><strong id="dynamic-cache-fallback">暂无</strong></article>
+          <article><small>最近自动清理</small><strong id="dynamic-cache-cleanup">等待执行</strong></article>
+        </div>
+        <p id="dynamic-cache-policy" class="cache-policy">同一车牌按 A/B 区分别保存，不按天删除。最多 40,000 份或约 2.15 GB；到上限优先清理最久没用的语音。</p>
+      </section>
+
+      <section class="voice-settings">
+        <label>A区每车最多播报次数
+          <select id="voice-repeat-a">
+            <option value="0">关闭播报</option>
+            <option value="1">1次</option>
+            <option value="2">2次</option>
+            <option value="3">3次</option>
+            <option value="4">4次</option>
+            <option value="5" selected>5次</option>
+            <option value="6">6次</option>
+            <option value="7">7次</option>
+            <option value="8">8次</option>
+            <option value="9">9次</option>
+            <option value="10">10次</option>
+          </select>
+        </label>
+        <label>B区每车最多播报次数
+          <select id="voice-repeat-b">
+            <option value="0" selected>关闭播报</option>
+            <option value="1">1次</option>
+            <option value="2">2次</option>
+            <option value="3">3次</option>
+            <option value="4">4次</option>
+            <option value="5">5次</option>
+            <option value="6">6次</option>
+            <option value="7">7次</option>
+            <option value="8">8次</option>
+            <option value="9">9次</option>
+            <option value="10">10次</option>
+          </select>
+        </label>
+        <label>A区达到几页开始播报
+          <select id="voice-pages-a"><option value="1">1页（1辆起）</option><option value="2">2页（9辆起）</option><option value="3">3页（17辆起）</option><option value="4">4页（25辆起）</option><option value="5">5页（33辆起）</option><option value="6">6页（41辆起）</option><option value="7">7页（49辆起）</option><option value="8">8页（57辆起）</option><option value="9">9页（65辆起）</option><option value="10">10页（73辆起）</option><option value="11">11页（81辆起）</option><option value="12">12页（89辆起）</option><option value="13">13页（97辆起）</option><option value="14">14页（105辆起）</option><option value="15">15页（113辆起）</option><option value="16">16页（121辆起）</option><option value="17">17页（129辆起）</option><option value="18">18页（137辆起）</option><option value="19">19页（145辆起）</option><option value="20">20页（153辆起）</option></select>
+        </label>
+        <label>B区超过几页停止播报
+          <select id="voice-max-pages-b"><option value="1">1页（9辆起停播）</option><option value="2" selected>2页（17辆起停播）</option><option value="3">3页（25辆起停播）</option><option value="4">4页（33辆起停播）</option><option value="5">5页（41辆起停播）</option><option value="6">6页（49辆起停播）</option><option value="7">7页（57辆起停播）</option><option value="8">8页（65辆起停播）</option><option value="9">9页（73辆起停播）</option><option value="10">10页（81辆起停播）</option><option value="11">11页（89辆起停播）</option><option value="12">12页（97辆起停播）</option><option value="13">13页（105辆起停播）</option><option value="14">14页（113辆起停播）</option><option value="15">15页（121辆起停播）</option><option value="16">16页（129辆起停播）</option><option value="17">17页（137辆起停播）</option><option value="18">18页（145辆起停播）</option><option value="19">19页（153辆起停播）</option><option value="20">20页（161辆起停播）</option></select>
+        </label>
+        <p class="wide cache-policy">每区每页8辆。A区达到设定页数后播报；B区超过设定页数立即停止当前和待播语音。B区设2页时，1～16辆可播，17辆起停播；回落后仅播新入场，不补播积压。次数设0为关闭该区语音。</p>
+        <p id="voice-b-page-state" class="wide cache-policy" aria-live="polite">B区自动播报状态读取中…</p>
+        <label>系统兜底语速
+          <select id="voice-rate">
+            <option value="0.7">较慢</option>
+            <option value="0.85">适中</option>
+            <option value="1">标准</option>
+            <option value="1.15">较快</option>
+          </select>
+        </label>
+        <label>系统兜底声音
+          <select id="voice-name"><option value="">系统自动选择</option></select>
+        </label>
+        <label class="wide volume-label">音量
+          <input id="voice-volume" type="range" min="0" max="1" step="0.05" value="1">
+          <output id="voice-volume-value">100%</output>
+        </label>
+      </section>
+
+      <div class="actions voice-actions">
+        <button id="test-voice" type="button">试听A区语音</button>
+        <button id="test-b-voice" type="button">试听B区自然语音</button>
+        <button id="test-dynamic-voice" type="button">检测A区在线新合成</button>
+        <button id="test-b-online" type="button">检测B区在线新合成</button>
+        <button id="save-voice" class="primary" type="button">保存设置</button>
+      </div>
+      <div class="actions voice-controls">
+        <button id="cancel-voice-test" type="button" disabled>取消本次测试</button>
+        <button id="stop-all-voice" class="danger" type="button">立即停止全部播报</button>
+      </div>
+      <p class="note">保存后立即生效：设为0次立即停止该区当前与待播任务；减少至正数时，本句播完后按新上限处理。增加次数只作用于尚未结束的任务，不补播历史车辆。试听按钮每次只播一遍，不改变次数设置。</p>
+      <p id="voice-test-status" class="voice-test-status idle" aria-live="polite">测试未运行。本地音频、服务缓存与在线新合成分开判断；现场车辆有待播任务时不插播测试。</p>
+      <p><a href="diagnostics.html" target="_blank" rel="noopener" class="records-admin-link">播报停住了？打开异常留证</a></p>
+      <p id="voice-engine-state" class="note" aria-live="polite">正在核对语音模块版本…</p>
+      <p class="note">B区使用微软晓晓整句合成，缓存与A区分开。在线新合成检测跳过缓存，失败不会显示为成功；手动测试不受B区页数上限限制，但会让位于现场播报。</p>
+      <p class="note">1.7.9首次启用B区在线语音：在完整解压目录双击 Install_AB_Voice.cmd，确认显示 PASS，再重载扩展并刷新场站页面。只有旧A区服务不能合成B区。已装兼容A/B服务可继续使用，新安装器不会覆盖其他路径的服务，无需卸载扩展；本机健康通过后，仍须点击“检测B区在线新合成”确认联网音频。</p>
+
+      <section class="section">
+        <div class="section-title">
+          <h2>最近播报</h2>
+          <span id="voice-dedupe-count">已识别0个车辆事件</span>
+        </div>
+        <div id="voice-log-list" class="event-list voice-log-list"><p class="empty">暂无播报记录</p></div>
+      </section>
+
+      <p class="note">仅监听B30的SSE车辆事件及SSE列表快照，页面车辆识别已关闭；SSE断开时自动重连，不从页面补报车辆；公众大屏仅展示皖B车牌；A、B区每车最多播报次数独立设置为0～10次，0次关闭该区播报。新车首播优先于复播，繁忙时可能少于设定次数；车辆真实离场、达到展示时限或关闭语音后立即取消对应任务。离场按本次入场匹配，不误停同车牌的新一趟。A/B 区先查本机已保存的同区整句语音；未命中时通过配套本机服务联网生成。生成失败且确认尚未出声，先用内置录音片段，必要时再尝试系统语音。不同分区、音色或发音版本不混用。在线诊断不使用兜底结果冒充成功。</p>
+
+      <div class="actions">
+        <button id="refresh-voice" type="button">刷新检测状态</button>
+        <button id="clear-voice-logs" class="danger" type="button">清空播报记录</button>
+      </div>
+    </section>
+
+    <section id="fullscreen-panel" class="tab-panel">
+      <section class="status" aria-live="polite">
+        <span id="status-dot" class="status-dot"></span>
+        <div>
+          <strong id="current-status">正在读取…</strong>
+          <small id="last-updated">等待检测记录</small>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="统计概览">
+      <article><span id="total-exits">0</span><small>发现非全屏</small></article>
+      <article><span id="recovery-success">0</span><small>自动恢复成功</small></article>
+      <article><span id="recovery-failed">0</span><small>恢复失败</small></article>
+      </section>
+
+      <section class="section">
+      <div class="section-title">
+        <h2>推测原因分布</h2>
+        <span>依据窗口状态判断</span>
+      </div>
+      <div id="reason-list" class="reason-list"><p class="empty">暂无记录</p></div>
+      </section>
+
+      <section class="section events-section">
+      <div class="section-title">
+        <h2>最近记录</h2>
+        <span>最多保留80条</span>
+      </div>
+      <div id="event-list" class="event-list"><p class="empty">暂无退出全屏记录</p></div>
+      </section>
+
+      <p class="note">原因属于辅助判断。扩展可以识别窗口状态、焦点及近期F11/双击，但无法直接读取远程软件、显卡或Chrome崩溃原因。</p>
+
+      <footer class="actions">
+        <button id="copy-report" class="primary" type="button">复制报告</button>
+        <button id="clear-report" class="danger" type="button">清空记录</button>
+      </footer>
+    </section>
+    <p id="toast" class="toast" aria-live="polite"></p>
+  </main>
+  <script src="config.js"></script>
+  <script src="presentation-calendar.js"></script>
+  <script src="annual-manifest.js"></script>
+  <script src="annual-calendar.js"></script>
+  <script src="observance-calendar.js"></script>
+  <script src="presentation-theme.js"></script>
+  <script src="annual-themes.js"></script>
+  <script src="observance-themes.js"></script>
+  <script src="presentation-control.js"></script>
+  <script src="annual-control.js"></script>
+  <script src="monitor.js"></script>
+  <script src="records-monitor.js"></script>
+</body>
+</html>

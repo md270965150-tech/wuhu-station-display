@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>B30 1.14.8 自检 / 导出诊断</title><link rel="stylesheet" href="monitor.css"><link rel="stylesheet" href="weather-diagnostics.css"></head><body><main class="panel">
+<header class="header"><div><p class="eyebrow">B30 1.14.8 · 现场运行记录</p><h1>自检 / 导出诊断</h1></div></header>
+<section class="section" aria-labelledby="arrival-audit-title"><h2 id="arrival-audit-title">车辆已出现，但没听到播报？</h2><p>要核对哪些车未入队、等了多久、离场前有没有软件开播：选实际发生的北京时间日期，<a href="#export">导出完整诊断包</a>，打开《入场播报对账.txt》。音箱是否实际出声需现场确认。异常正在发生时，请先点下方“播报异常：留证并导出”，无需刷新或试听。</p></section>
+<section id="weather" class="section"><div class="weather-heading"><h2>天气更新记录</h2><button id="weather-refresh" type="button">刷新记录</button></div>
+<p>自动留存最近三天的天气请求、资料时刻和画面显示情况。只在这里查看，不会改变乘客屏。</p>
+<p id="weather-summary" role="status" aria-live="polite">正在读取最近记录…</p>
+<details><summary id="weather-caption">查看天气明细</summary><ol id="weather-history"></ol></details>
+<p>如需反馈，请在下方按北京时间选日期，点“一键导出完整诊断包”。解压先看《天气更新记录.txt》，也可将整个 ZIP 发来分析。</p></section>
+<section class="section"><h2>车牌更新，但播报停住？</h2>
+<p>先留证，再刷新或试听。点击后读取当前任务、存储等待阶段、已有播放器和近 10 分钟的有限事件。不会试播、停止或重启播报，不会改设置。</p>
+<button id="incident" class="primary" type="button">播报异常：留证并导出</button>
+<p id="incident-result" role="status" aria-live="polite">异常包也会读取同时间段的 Windows 语音记录。只下载到本机。请记下异常车牌、现场听到的情况，和 ZIP 一起反馈。</p></section>
+<p>全天诊断自动保存在本机，无需常开此页。默认保留 3 天，上限 20 万事件 / 60MiB；若掉队或存储故障，导出会显示覆盖缺口。</p>
+<p>无声自检仅检查软件、当前设置与存储，不播音、不注入车辆、不清历史。软件正常不代表实体扬声器有声。</p>
+<button id="selfcheck" class="primary" type="button">无声自检</button><button id="health" type="button">刷新诊断状态</button>
+<section class="section"><h2>导出实际营业日（北京时间）</h2><p>首次请在现场 Windows 的同一账户运行安装包内的 Install_Voice_Diagnostics.cmd；仅安装只读助手，不必重装语音服务。助手不可用时仍可导出，并标明缺少哪一层。<br>请选择车辆自然到达的实际营业日；跨午夜营业可选择日期范围。导出仅下载到本机，不上传、不清源数据。</p>
+<label>开始日期 <input id="from" type="date"></label> <label>结束日期 <input id="to" type="date"></label><button id="export" class="primary" type="button">一键导出完整诊断包（含入场播报对账、天气及语音记录）</button></section>
+<pre id="result" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere">需要常规自检或全天记录时，请选择上方对应操作。</pre>
+</main><script src="diagnostic-core.js"></script><script src="diagnostic-store.js"></script><script src="voice-evidence-export.js"></script><script src="weather-diagnostics.js"></script><script src="voice-arrival-audit.js"></script><script src="voice-audit-ledger.js"></script><script src="diagnostics-ui.js"></script></body></html>
