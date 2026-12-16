@@ -1,5 +1,13 @@
 # 版本与交付物索引
 
+## 2026-12-17 · 1.17.0 分层诊断与首查优化
+
+[1.15.0—1.17.0 完整更新与测试说明](history/1.15.0-to-1.17.0.md) · [公开源码目录](../src/1.17.0/) · [源码 ZIP](https://github.com/md270965150-tech/wuhu-station-display/raw/main/downloads/1.17.0/B30_1.17.0_Original_Source_Files.zip) · [逐文件校验](../src/1.17.0/SHA256SUMS.txt)
+
+源码 ZIP 的 SHA-256：5c013b2fdb06073926da931add7a69fd3ce4a8c48cf7400fbbf5c8b72154e5ee
+
+73 个原始源文件与两份说明/校验文件。同版私下交付的完整扩展及差分更新文件不在仓库中。
+
 ## 2026-12-09 · 1.14.8 版本索引
 
 [现场版原始源码（可公开部分）](../src/1.14.8/) · [源码 ZIP](../downloads/1.14.8/B30_1.14.8_Original_Source_Files.zip)。用于代码审阅，不是可直接安装的插件。
