@@ -1,5 +1,9 @@
 # 版本与交付物索引
 
+## 2026-12-17 · 1.17.1 公开源码索引
+
+[更新、验证与限制](history/1.17.1.md)。[源文件](../src/1.17.1/) · [公开源码 ZIP](https://github.com/md270965150-tech/wuhu-station-display/raw/main/downloads/1.17.1/B30_1.17.1_Original_Source_Files.zip)。校验值见更新说明。此 ZIP 不含现场安装所需的完整文件。
+
 ## 2026-12-17 · 1.17.0 分层诊断与首查优化
 
 [1.15.0—1.17.0 完整更新与测试说明](history/1.15.0-to-1.17.0.md) · [公开源码目录](../src/1.17.0/) · [源码 ZIP](https://github.com/md270965150-tech/wuhu-station-display/raw/main/downloads/1.17.0/B30_1.17.0_Original_Source_Files.zip) · [逐文件校验](../src/1.17.0/SHA256SUMS.txt)
