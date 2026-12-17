@@ -1,5 +1,9 @@
 # 版本与交付物索引
 
+## 2026-12-18 · 1.17.4 公开源码索引
+
+[更新、验证与限制](history/1.17.4.md)。[源文件](../src/1.17.4/) · [公开源码 ZIP](https://github.com/md270965150-tech/wuhu-station-display/raw/main/downloads/1.17.4/B30_1.17.4_Original_Source_Files.zip)。校验值见更新说明。不是完整插件。
+
 ## 2026-12-17 · 1.17.1 公开源码索引
 
 [更新、验证与限制](history/1.17.1.md)。[源文件](../src/1.17.1/) · [公开源码 ZIP](https://github.com/md270965150-tech/wuhu-station-display/raw/main/downloads/1.17.1/B30_1.17.1_Original_Source_Files.zip)。校验值见更新说明。此 ZIP 不含现场安装所需的完整文件。
