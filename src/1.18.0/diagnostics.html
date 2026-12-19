@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>B30 1.18.0 自检 / 导出诊断</title><link rel="stylesheet" href="monitor.css"><link rel="stylesheet" href="weather-diagnostics.css"></head><body><main class="panel">
+<header class="header">
+  <div><p class="eyebrow">芜湖站 B30 · 1.18.0</p><h1>自检与导出</h1></div>
+  <a href="#weather">天气更新记录 ↓</a>
+</header>
+<section class="section incident-box" aria-labelledby="arrival-audit-title">
+  <div class="desk-row"><div><h2 id="arrival-audit-title">车牌还在更新，播报却停了？</h2>
+    <p>先留证，再刷新或试听。记录当前队列、存储等待和近 10 分钟内的有限事件，不会打断播报。</p></div>
+    <button id="incident" type="button">播报异常：留证并导出</button></div>
+  <p id="incident-result" role="status" aria-live="polite">异常包可能含车牌和 Windows 语音记录，仅供授权人员排查。请另记当时听到的情况。</p>
+</section>
+<section class="section export-box" aria-labelledby="day-heading">
+  <div class="desk-row"><h2 id="day-heading">按日期导出</h2><span>北京时间 · 跨午夜请选择两天</span></div>
+  <div class="desk-dates"><label>开始日期 <input id="from" type="date"></label><label>结束日期 <input id="to" type="date"></label></div>
+  <div class="desk-choices">
+    <div><button id="brief" type="button" class="primary">导出简报 TXT</button>
+      <p><strong>看整体表现</strong> · 不含车牌或订单明细。统计近期首播、排队、播放许可和天气请求，不读历史分卷或 Windows 日志。</p></div>
+    <div><button id="export" type="button">导出完整诊断包 ZIP</button>
+      <p><strong>查具体车辆</strong> · 含车牌、时间、较早分卷及导出时状态，可能涉及所选日期之外的任务。仅限授权使用。</p></div>
+  </div>
+  <p id="clock-evidence-note" role="status"></p>
+  <details><summary>记录能查多久？完整包先看哪里？</summary>
+    <p>两种导出都只保存到本机，不上传、不清空记录。近期明细上限 20 万条或 60 MiB，较早记录分批压缩，目标合计覆盖最近 72 小时。归档最多 64 MiB 或 100 万条，另有 4 MiB 待整理区。超限、写入失败或同时写入可能留下缺口。已淘汰的记录无法恢复。文件大小不能说明记录是否完整。</p>
+    <p>先看《分层对账.txt》与汇总，再看《入场播报对账.txt》和《天气更新记录.txt》。如需 Windows 日志，首次请在现场同一账户运行随包的 Install_Voice_Diagnostics.cmd。它只安装只读助手，不重装语音服务；没有助手也能导出插件记录。</p>
+  </details>
+</section>
+<section class="section check-box" aria-label="无声检查与结果">
+  <div class="desk-row"><div><h2>运行检查</h2><p>不播放语音，不模拟车辆。软件开播不代表音箱实响。</p></div>
+    <div class="desk-controls"><button id="selfcheck" type="button">无声自检</button><button id="health" type="button">刷新诊断状态</button></div></div>
+  <pre id="result" aria-live="polite">自检结果和导出进度会显示在这里。</pre>
+  <details id="raw-details" hidden><summary>查看软件检查明细（可能包含车牌）</summary><pre id="raw-result"></pre></details>
+</section>
+<section id="weather" class="section" aria-label="天气更新记录">
+  <div class="weather-heading"><h2>天气更新记录</h2><button id="weather-refresh" type="button">刷新记录</button></div>
+  <p>以下是最近三天已保留的天气记录，不跟随上方导出日期。刷新记录不会更改乘客屏。</p>
+  <p id="weather-summary" role="status" aria-live="polite">正在读取最近记录…</p>
+  <details><summary id="weather-caption">查看天气明细</summary><ol id="weather-history"></ol></details>
+</section>
+</main><script src="diagnostic-core.js"></script><script src="diagnostic-history.js"></script><script src="diagnostic-store.js"></script><script src="diagnostic-review.js"></script><script src="voice-evidence-export.js"></script><script src="weather-diagnostics.js"></script><script src="voice-arrival-audit.js"></script><script src="voice-audit-ledger.js"></script><script src="diagnostics-ui.js"></script></body></html>
