@@ -1,5 +1,22 @@
 # 版本与交付物索引
 
+## 2026-12-19 · 1.18.0 与近期版本
+
+**先看[逐版索引](history/README.md)**：共 125 个有依据的版本号。原来合并叙述的 17 个版本已在[分版说明](history/1.9.8-to-1.14.8.md)中拆开；1.17.2 和 1.17.3 是本次补录的历史构建，不是新推荐版本。
+
+| 版本说明 | 内容 | 公开源文件 | ZIP 摘要前 12 位 |
+| --- | --- | --- | --- |
+| [1.18.0](history/1.18.0.md) | 减少播报交接等待，分开导出简报和完整诊断，补齐预警图示 | [源码](../src/1.18.0/) · [ZIP](https://github.com/md270965150-tech/wuhu-station-display/raw/main/downloads/1.18.0/B30_1.18.0_Original_Source_Files.zip) | <code>b94fc2bbf288</code> |
+| [1.17.6](history/1.17.6.md) | 给低温冰冻蓝色预警加上双语示意 | [源码](../src/1.17.6/) · [ZIP](https://github.com/md270965150-tech/wuhu-station-display/raw/main/downloads/1.17.6/B30_1.17.6_Original_Source_Files.zip) | <code>3ab953d3d1ec</code> |
+| [1.17.5](history/1.17.5.md) | 多地区、多灾种预警轮播 | [源码](../src/1.17.5/) · [ZIP](https://github.com/md270965150-tech/wuhu-station-display/raw/main/downloads/1.17.5/B30_1.17.5_Original_Source_Files.zip) | <code>605adf94c36e</code> |
+| [1.17.4](history/1.17.4.md) | 许可发出后再次断流，核实是否真的开过播 | [源码](../src/1.17.4/) · [ZIP](https://github.com/md270965150-tech/wuhu-station-display/raw/main/downloads/1.17.4/B30_1.17.4_Original_Source_Files.zip) | <code>e93ae8d1b0b4</code> |
+| [1.17.3](history/1.17.3.md) | 仅回溯 · 测试版本 | [源码](../src/1.17.3/) · [ZIP](https://github.com/md270965150-tech/wuhu-station-display/raw/main/downloads/1.17.3/B30_1.17.3_Original_Source_Files.zip) | <code>e92f7bf9a6d1</code> |
+| [1.17.2](history/1.17.2.md) | 仅回溯 · 中间候选 | [源码](../src/1.17.2/) · [ZIP](https://github.com/md270965150-tech/wuhu-station-display/raw/main/downloads/1.17.2/B30_1.17.2_Original_Source_Files.zip) | <code>74d7cdbc1526</code> |
+
+本表下载的是 **73 个原始源文件、README 和逐文件清单**，没有可直接加载的扩展或现场配置。完整 SHA-256 见每个版本的说明页，短摘要只便于辨认。请对照同名 ZIP 的完整值，不要用此值核对另行交付的安装包。
+
+下方为原始交付记录。安装、测试和公开源码三者不是同一件事。
+
 ## 2026-12-18 · 1.17.4 公开源码索引
 
 [更新、验证与限制](history/1.17.4.md)。[源文件](../src/1.17.4/) · [公开源码 ZIP](https://github.com/md270965150-tech/wuhu-station-display/raw/main/downloads/1.17.4/B30_1.17.4_Original_Source_Files.zip)。校验值见更新说明。不是完整插件。
